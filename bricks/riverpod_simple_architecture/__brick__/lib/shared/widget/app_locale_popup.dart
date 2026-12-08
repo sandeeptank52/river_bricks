@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/app_colors_ext.dart';
 import 'package:{{project_name.snakeCase()}}/i18n/strings.g.dart';
@@ -28,7 +28,8 @@ class AppLocalePopUp extends ConsumerWidget {
         // Callback that sets the selected popup menu item.
         onSelected: (locale) async {
           final update = await locale.build();
-          ref.read(translationsPod.notifier).update((state) => update);
+          if (!context.mounted) return;
+          ref.read(translationsPod.notifier).setTranslations(update);
           await ref
               .read(persistedStateStoreProvider)
               .write(PersistedStateKeys.language, locale.languageCode);

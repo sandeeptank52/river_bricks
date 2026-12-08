@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Trivial scaffold used by the generated placeholder routes until feature
 /// goals replace them with real pages.

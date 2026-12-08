@@ -5,13 +5,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:talker_dio_logger/talker_dio_logger.dart';
 import 'package:{{project_name.snakeCase()}}/bootstrap.dart';
 import 'package:{{project_name.snakeCase()}}/const/app_env.dart';
-import 'package:{{project_name.snakeCase()}}/shared/api_client/dio/bad_certificate_fixer.dart';
 import 'package:{{project_name.snakeCase()}}/shared/api_client/dio/default_api_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/shared/api_client/dio/default_time_response_interceptor.dart';
 import 'package:{{project_name.snakeCase()}}/shared/api_client/dio/form_data_interceptor.dart';
 
-///This provider dioClient with interceptors(TimeResponseInterceptor,FormDataInterceptor,TalkerDioLogger,DefaultAPIInterceptor)
-///with fixing bad certificate.
+/// A flavor-scoped HTTP client using platform certificate validation.
 ///
 /// Retry policy is owned by the backend/auth integration goal — do not add
 /// ad-hoc retries here.
@@ -36,8 +34,8 @@ final dioProvider = Provider.autoDispose<Dio>(
         TalkerDioLogger(
           talker: talker,
           settings: const TalkerDioLoggerSettings(
-            printRequestHeaders: true,
-            printResponseHeaders: true,
+            printRequestHeaders: false,
+            printResponseHeaders: false,
             printRequestData: false,
             printResponseData: false,
           ),
@@ -46,12 +44,7 @@ final dioProvider = Provider.autoDispose<Dio>(
     }
 
     dio.interceptors.addAll([DefaultAPIInterceptor(dio: dio)]);
-    // SECURITY: relaxing TLS certificate validation is only done in debug
-    // builds (e.g. to talk to a local server with a self-signed cert). Trusting
-    // all certificates in production enables man-in-the-middle attacks.
-    if (kDebugMode) {
-      fixBadCertificate(dio: dio);
-    }
+    ref.onDispose(() => dio.close());
     return dio;
   },
   name: 'dioProvider',

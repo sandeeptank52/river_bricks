@@ -1,7 +1,6 @@
 import 'package:flash/flash_helper.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/const/app_config.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/auto_route_observer.dart';
@@ -102,10 +101,12 @@ class _AppState extends ConsumerState<App> with GlobalHelper {
         }
 
         ///Add toast support for flash
-        return Toast(
-          navigatorKey: navigatorKey,
-          child: child,
-        ).monitorConnection();
+        // Flash still reads the SDK theme and localization delegates.
+        // ignore: deprecated_member_use
+        return MaterialUiCompatibilityBridge(
+          child: Toast(navigatorKey: navigatorKey, child: child)
+              .monitorConnection(),
+        );
       },
     );
   }

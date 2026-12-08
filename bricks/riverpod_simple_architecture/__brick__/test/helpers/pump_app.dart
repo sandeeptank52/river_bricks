@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/app_theme.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/theme_controller.dart';
@@ -41,6 +40,9 @@ class FakeApp extends ConsumerWidget {
       supportedLocales: AppLocaleUtils.supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       locale: ref.watch(translationsPod).$meta.locale.flutterLocale,
+      // Mirror the production bridge for legacy Flash widgets.
+      // ignore: deprecated_member_use
+      builder: (_, child) => MaterialUiCompatibilityBridge(child: child!),
       home: widget,
     );
   }

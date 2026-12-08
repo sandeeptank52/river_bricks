@@ -1,5 +1,5 @@
 import 'package:auto_route/annotations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/route_placeholder_page.dart';
 
 /// Generated placeholder pages — one per route in the scaffold's route table.

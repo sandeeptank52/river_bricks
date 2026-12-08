@@ -1,4 +1,3 @@
-Hello {{project_name.snakeCase()}}!
+# {{project_name.snakeCase()}}
 
-Made using riverpod_simple_architecture v2.2.0.
-
+Generated with riverpod_simple_architecture 4.0.0-dev.1. Start with the [feature architecture guide](architecture/architecture.md).

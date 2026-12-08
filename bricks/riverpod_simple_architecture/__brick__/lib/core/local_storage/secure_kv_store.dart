@@ -13,7 +13,7 @@ abstract interface class SecureKvStore {
 class KeychainSecureKvStore implements SecureKvStore {
   const KeychainSecureKvStore();
 
-  // AES-GCM with RSA key wrapping on Android (requires minSdk 23+) and
+  // AES-GCM with RSA key wrapping on Android (Android API 24+) and
   // first-unlock keychain access on iOS.
   static const _storage = FlutterSecureStorage(
     aOptions: AndroidOptions(),

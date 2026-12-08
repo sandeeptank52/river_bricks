@@ -33,7 +33,7 @@ while [[ $# -gt 0 ]]; do
   key="${1:?expected --key}"
   val="${2:?expected value after $key}"
   if [[ "$key" == "--config" ]]; then
-    CONFIG_OVERRIDE="$val"
+    CONFIG_OVERRIDE="$(cd "$(dirname "$val")" && pwd)/$(basename "$val")"
   else
     EXTRA_KEYS+=("${key#--}")
     EXTRA_VALS+=("$val")
@@ -52,7 +52,7 @@ echo "=== WORK=$WORK ==="
 
 # ── 1. Create throwaway Flutter project ──────────────────────────────────────
 echo "=== flutter create ==="
-flutter create --org com.verify --project-name "$NAME" "$WORK" >/dev/null
+flutter create --platforms=android,ios --org com.verify --project-name "$NAME" "$WORK" >/dev/null
 
 cd "$WORK"
 
@@ -147,6 +147,27 @@ echo "=== mason make $BRICK_NAME ==="
 mason make "$BRICK_NAME" \
   --config-path "$VARS_JSON" \
   --on-conflict overwrite
+
+# Validate the native identities emitted by the hook, including XML escaping.
+python3 - "$VARS_JSON" <<'PYCODE'
+import json, plistlib, re, sys
+from pathlib import Path
+from xml.etree import ElementTree
+
+config = json.loads(Path(sys.argv[1]).read_text())
+title = config.get("app_title")
+manifest = ElementTree.parse("android/app/src/main/AndroidManifest.xml")
+application = manifest.getroot().find("application")
+with open("ios/Runner/Info.plist", "rb") as f:
+    ios = plistlib.load(f)
+if title:
+    assert application.attrib["{http://schemas.android.com/apk/res/android}label"] == title
+    assert ios["CFBundleDisplayName"] == title
+
+project = Path("ios/Runner.xcodeproj/project.pbxproj").read_text()
+identifiers = re.findall(r'PRODUCT_BUNDLE_IDENTIFIER = "?([^";]+)"?;', project)
+assert identifiers and all(re.fullmatch(r"[A-Za-z0-9.-]+", value) for value in identifiers), identifiers
+PYCODE
 
 # ── 5. Verify ─────────────────────────────────────────────────────────────────
 echo "=== flutter analyze ==="

@@ -70,7 +70,6 @@ lib/main.dart
 lib/main_development.dart
 lib/main_production.dart
 lib/main_staging.dart
-lib/shared/api_client/dio/bad_certificate_fixer.dart
 lib/shared/api_client/dio/default_api_error_handler.dart
 lib/shared/api_client/dio/default_api_interceptor.dart
 lib/shared/api_client/dio/default_time_response_interceptor.dart

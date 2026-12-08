@@ -2,7 +2,7 @@ import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:{{project_name.snakeCase()}}/shared/riverpod_ext/riverpod_observer/riverpod_obs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -41,7 +41,7 @@ void main() {
         container: ProviderContainer(
           overrides: [
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         ),
       );
@@ -54,7 +54,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           testAsyncValuePod.overrideWith((ref) => throw "Error"),
         ],
         observers: [TalkerRiverpodObserver()],
@@ -82,7 +82,7 @@ void main() {
             throw "custom error";
           }),
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
         ],
       );
       await tester.pumpApp(
@@ -125,7 +125,7 @@ void main() {
         container: ProviderContainer(
           overrides: [
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         ),
       );
@@ -141,7 +141,7 @@ void main() {
               throw "Error";
             }),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -171,7 +171,7 @@ void main() {
             throw "Error";
           }),
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
         ],
       );
       await tester.pumpApp(
@@ -202,7 +202,7 @@ void main() {
             throw "Error";
           }),
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
         ],
       );
       await tester.pumpApp(
@@ -235,7 +235,7 @@ void main() {
               ),
             ),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -269,7 +269,7 @@ void main() {
               ),
             ),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -306,7 +306,7 @@ void main() {
               ),
             ),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -343,7 +343,7 @@ void main() {
               ),
             ),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -380,7 +380,7 @@ void main() {
               ),
             ),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -417,7 +417,7 @@ void main() {
               );
             }),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -451,7 +451,7 @@ void main() {
               ),
             ),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(
@@ -488,7 +488,7 @@ void main() {
               );
             }),
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           ],
         );
         await tester.pumpApp(

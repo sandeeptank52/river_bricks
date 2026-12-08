@@ -2,7 +2,7 @@
 import 'dart:async';
 
 {{/has_auth_routes}}
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/guard_state.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/router.dart';

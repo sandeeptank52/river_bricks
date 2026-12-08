@@ -1,11 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:{{project_name.snakeCase()}}/i18n/strings.g.dart';
-// StateProvider moved to the `legacy` entrypoint in Riverpod 3.x. It remains
-// fully supported; this holder is overridden with the device translations at
-// startup (see bootstrap.dart) and updated when the user changes
-// locale (see app_locale_popup.dart).
-import 'package:flutter_riverpod/legacy.dart';
 
-final translationsPod = StateProvider<Translations>(
-  (ref) => throw UnimplementedError("translations not overriden yet"),
+/// The active locale is app-wide and persists across route changes.
+final translationsPod = NotifierProvider<TranslationsController, Translations>(
+  TranslationsController.new,
   name: 'translationsProvider',
 );
+
+class TranslationsController extends Notifier<Translations> {
+  @override
+  Translations build() => throw StateError('Missing startup translations');
+
+  void setTranslations(Translations value) => state = value;
+}

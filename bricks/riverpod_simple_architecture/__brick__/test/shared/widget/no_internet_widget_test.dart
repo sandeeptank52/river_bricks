@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:{{project_name.snakeCase()}}/shared/riverpod_ext/riverpod_observer/riverpod_obs.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -46,7 +46,7 @@ void main() {
       final ProviderContainer container = ProviderContainer(
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           enableInternetCheckerPod.overrideWith((ref) => false),
           internetCheckerNotifierPod.overrideWith(
             () => TestInternetStatusNotifier(
@@ -71,7 +71,7 @@ void main() {
         final ProviderContainer container = ProviderContainer(
           overrides: [
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
             enableInternetCheckerPod.overrideWith((ref) => false),
             internetCheckerNotifierPod.overrideWith(
               () => TestInternetStatusNotifier(
@@ -101,7 +101,7 @@ void main() {
         final ProviderContainer providerContainer = ProviderContainer(
           overrides: [
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
             enableInternetCheckerPod.overrideWith((ref) => false),
             internetCheckerNotifierPod.overrideWith(
               () => TestInternetStatusNotifier(
@@ -128,7 +128,7 @@ void main() {
         final ProviderContainer container = ProviderContainer(
           overrides: [
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
             enableInternetCheckerPod.overrideWith((ref) => false),
             internetCheckerNotifierPod.overrideWith(
               () => TestInternetStatusNotifier(
@@ -157,7 +157,7 @@ void main() {
       final ProviderContainer providerContainer = ProviderContainer(
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           enableInternetCheckerPod.overrideWith((ref) => false),
         ],
       );
@@ -181,7 +181,7 @@ void main() {
       final ProviderContainer container = ProviderContainer(
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           enableInternetCheckerPod.overrideWith((ref) => false),
           internetCheckerNotifierPod.overrideWith(
             () => TestInternetStatusNotifier(
@@ -224,7 +224,7 @@ void main() {
       final ProviderContainer container = ProviderContainer(
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           enableInternetCheckerPod.overrideWith((ref) => false),
           internetCheckerNotifierPod.overrideWith(
             () => TestInternetStatusNotifier(
@@ -290,7 +290,7 @@ void main() {
           observers: [TalkerRiverpodObserver()],
           overrides: [
             appBoxProvider.overrideWithValue(appBox),
-            translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+            translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
             enableInternetCheckerPod.overrideWith((ref) => false),
             internetCheckerNotifierPod.overrideWith(
               () => TestInternetStatusNotifier(
