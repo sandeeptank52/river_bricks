@@ -36,7 +36,7 @@ dependencies:
   # Localization (slang)
   slang: ^4.19.3
   slang_flutter: ^4.19.0
-  intl: ^0.20.2
+  intl: ^0.20.3
 
   # UI / UX helpers
   flash: ^3.1.1
@@ -46,7 +46,7 @@ dependencies:
 
   # App info / external links
   package_info_plus: ^10.2.2
-  url_launcher: ^6.3.2
+  url_launcher: ^6.3.3
 
   # Utilities
   duration: ^4.0.3
@@ -72,7 +72,7 @@ dev_dependencies:
 
   # Testing
   mocktail: ^1.0.5
-  spot: ^0.22.0
+  spot: ^0.23.0
 
 flutter:
   uses-material-design: true
