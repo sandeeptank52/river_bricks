@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{project_name.snakeCase()}}/core/theme/app_color_theme.dart';
 
 /// Brand ThemeExtensions for the light theme (AppTokens is appended by

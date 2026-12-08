@@ -3,17 +3,15 @@ import 'package:{{project_name.snakeCase()}}/bootstrap.dart';
 
 // coverage:ignore-file
 
-///This interceptor to print form data content of the request body
+/// Logs multipart field and file counts in debug builds.
 class FormDataInterceptor extends Interceptor {
   @override
   void onRequest(RequestOptions options, RequestInterceptorHandler handler) {
     final data = options.data;
 
     if (data is FormData) {
-      ///print form data
-      for (final item in data.fields) {
-        talker.log('${item.key} : ${item.value}');
-      }
+      talker.log('Multipart request: ${data.fields.length} fields, '
+          '${data.files.length} files');
     }
     super.onRequest(options, handler);
   }

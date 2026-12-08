@@ -38,7 +38,7 @@ void main() {
         overrides: [
           appBoxProvider.overrideWithValue(appBox),
           appEnvPod.overrideWithValue(AppEnv.development),
-          translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+          translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
           packageInfoPod.overrideWith((ref) => fakeInfo),
         ],
       ),

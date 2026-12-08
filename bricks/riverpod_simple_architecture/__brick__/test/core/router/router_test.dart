@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{project_name.snakeCase()}}/core/router/guard_state.dart';
@@ -164,7 +164,7 @@ void main() {
 ProviderContainer _container() {
   return ProviderContainer(
     overrides: [
-      translationsPod.overrideWith((ref) => AppLocale.en.buildSync()),
+      translationsPod.overrideWithBuild((ref, notifier) => AppLocale.en.buildSync()),
     ],
   );
 }

@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -29,7 +29,7 @@ Future<void> main() async {
         overrides: [
           enableInternetCheckerPod.overrideWith((ref) => false),
           appBoxProvider.overrideWithValue(appBox),
-          translationsPod.overrideWith((ref) => language),
+          translationsPod.overrideWithBuild((ref, notifier) => language),
           appEnvPod.overrideWithValue(AppEnv.development),
         ],
       );

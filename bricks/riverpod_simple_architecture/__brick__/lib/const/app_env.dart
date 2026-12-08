@@ -32,29 +32,29 @@ class AppEnv {
 
   static const development = AppEnv(
     flavor: AppFlavor.development,
-    apiBaseUrl: '{{{api_base_url_development}}}',
-    supportEmail: '{{support_email}}',
-    privacyPolicyUrl: '{{{privacy_url}}}',
-    termsOfServiceUrl: '{{{terms_url}}}',
-    refundPolicyUrl: '{{{refund_url}}}',
+    apiBaseUrl: {{{api_base_url_development_dart}}},
+    supportEmail: {{{support_email_dart}}},
+    privacyPolicyUrl: {{{privacy_url_dart}}},
+    termsOfServiceUrl: {{{terms_url_dart}}},
+    refundPolicyUrl: {{{refund_url_dart}}},
   );
 
   static const staging = AppEnv(
     flavor: AppFlavor.staging,
-    apiBaseUrl: '{{{api_base_url_staging}}}',
-    supportEmail: '{{support_email}}',
-    privacyPolicyUrl: '{{{privacy_url}}}',
-    termsOfServiceUrl: '{{{terms_url}}}',
-    refundPolicyUrl: '{{{refund_url}}}',
+    apiBaseUrl: {{{api_base_url_staging_dart}}},
+    supportEmail: {{{support_email_dart}}},
+    privacyPolicyUrl: {{{privacy_url_dart}}},
+    termsOfServiceUrl: {{{terms_url_dart}}},
+    refundPolicyUrl: {{{refund_url_dart}}},
   );
 
   static const production = AppEnv(
     flavor: AppFlavor.production,
-    apiBaseUrl: '{{{api_base_url_production}}}',
-    supportEmail: '{{support_email}}',
-    privacyPolicyUrl: '{{{privacy_url}}}',
-    termsOfServiceUrl: '{{{terms_url}}}',
-    refundPolicyUrl: '{{{refund_url}}}',
+    apiBaseUrl: {{{api_base_url_production_dart}}},
+    supportEmail: {{{support_email_dart}}},
+    privacyPolicyUrl: {{{privacy_url_dart}}},
+    termsOfServiceUrl: {{{terms_url_dart}}},
+    refundPolicyUrl: {{{refund_url_dart}}},
   );
 }
 

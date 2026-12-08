@@ -1,3 +1,12 @@
+# 4.0.0-dev.1
+
+- Target Flutter 3.50.2 and Dart 3.14.2 for newly generated mobile apps.
+- Move app widgets, tests, localization delegates and themes to the standalone Material and Cupertino packages. Flash uses Flutter's compatibility bridge.
+- Adopt Riverpod 3.5 and update the generated architecture examples. Generate translations with Slang's CLI and typed routes with AutoRoute.
+- Use secure storage 11 for fresh installs. Upgrade existing storage separately if users retain data from older encryption algorithms.
+- Generate valid iOS bundle identifiers for snake_case project names and preserve quotes, ampersands and dollar signs in app branding.
+- Use platform certificate validation in debug builds and stop logging HTTP headers by default. Required dependency or generator failures now terminate the hook.
+
 # 3.1.0
 
 **G01–G04 scaffold-parity release — the brick now generates the full AppStudio foundation (structure, conventions, env, typed guarded router, theme token system) and is var-driven from a resolved stack.**

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Raw brand color values. This file is the ONLY place brand hex values
 /// live — rebranding the app means editing these constants (and nothing

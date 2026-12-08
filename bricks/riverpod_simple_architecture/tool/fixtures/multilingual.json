@@ -1,0 +1,24 @@
+{
+  "project_name": "starter_check",
+  "app_title": "Reader's Notes & Audio",
+  "seed_color": "3F51B5",
+  "org": "com.verify",
+  "app_description": "Grids, lists and \"quotes\".",
+  "author": "",
+  "support_email": "",
+  "privacy_url": "",
+  "terms_url": "",
+  "refund_url": "",
+  "api_base_url_development": "",
+  "api_base_url_staging": "",
+  "api_base_url_production": "",
+  "backend": "supabase",
+  "languages": ["en", "hi", "gu"],
+  "features": [{"name": "catalog", "data": true}],
+  "routes": [
+    {"name": "login", "path": "/login"},
+    {"name": "catalog", "path": "/catalog", "requires_auth": true}
+  ],
+  "providers": [],
+  "responsive": true
+}

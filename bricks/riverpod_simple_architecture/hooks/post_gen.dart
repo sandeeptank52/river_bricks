@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:mason/mason.dart';
@@ -29,7 +30,9 @@ Future<bool> _run(
 void _patchAndroidIdentity(HookContext context) {
   final org = (context.vars['org'] as String?)?.trim() ?? '';
   final name = (context.vars['project_name'] as String?)?.trim() ?? '';
-  final title = (context.vars['app_title'] as String?)?.trim() ?? '';
+  final title = const HtmlEscape().convert(
+    (context.vars['app_title'] as String?)?.trim() ?? '',
+  );
   final snake = name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9_]'), '_');
 
   // applicationId in build.gradle(.kts), only when org is non-default.
@@ -112,13 +115,15 @@ void _patchAndroidPredictiveBack(HookContext context) {
 void _patchIosIdentity(HookContext context) {
   final org = (context.vars['org'] as String?)?.trim() ?? '';
   final name = (context.vars['project_name'] as String?)?.trim() ?? '';
-  final title = (context.vars['app_title'] as String?)?.trim() ?? '';
-  final snake = name.toLowerCase().replaceAll(RegExp(r'[^a-z0-9_]'), '_');
+  final title = const HtmlEscape().convert(
+    (context.vars['app_title'] as String?)?.trim() ?? '',
+  );
+  final productName = name.camelCase;
 
   // Bundle id: replace the existing base identifier everywhere it appears
   // (Runner + RunnerTests keep their relative suffixes).
-  if (org.isNotEmpty && org != 'com.example' && snake.isNotEmpty) {
-    final newBase = '$org.$snake';
+  if (org.isNotEmpty && org != 'com.example' && productName.isNotEmpty) {
+    final newBase = '$org.$productName';
     final pbxproj = File('ios/Runner.xcodeproj/project.pbxproj');
     if (!pbxproj.existsSync()) {
       context.logger
@@ -247,7 +252,7 @@ library;
   }
 }
 
-void run(HookContext context) async {
+Future<void> run(HookContext context) async {
   context.logger.info('Post generation started');
 
   // When responsive=false, the brick still copies responsive_wrapper.dart
@@ -268,11 +273,13 @@ void run(HookContext context) async {
   // slang/build_runner see the final tree.
   _writeLanguageFiles(context);
   _writeFeatureSkeletons(context);
+  _patchAndroidIdentity(context);
+  _patchAndroidPredictiveBack(context);
+  _patchIosIdentity(context);
 
-  // Dependencies are now pinned in pubspec.yaml, so we only need to resolve
-  // them — no `dart pub add` step is required anymore.
+  // Resolve the generated app manifest before invoking its generators.
   if (!await _run(context, 'Getting packages', 'flutter', ['pub', 'get'])) {
-    return;
+    throw StateError('Could not resolve generated app dependencies.');
   }
 
   // build_runner (>= 2.15) refuses to overwrite pre-existing generated files,
@@ -294,20 +301,14 @@ void run(HookContext context) async {
   // skips without explicit config).
   if (!await _run(context, 'Generating localization (slang)', 'dart',
       ['run', 'slang'])) {
-    return;
+    throw StateError('Could not generate translations.');
   }
 
   // Routes (auto_route) are generated via build_runner.
   if (!await _run(context, 'Generating routes (build_runner)', 'dart',
       ['run', 'build_runner', 'build'])) {
-    return;
+    throw StateError('Could not generate routes.');
   }
-
-  // Platform identity + predictive back on BOTH platforms (iOS and Android
-  // are co-equal targets) — before tests so nothing depends on stale config.
-  _patchAndroidIdentity(context);
-  _patchAndroidPredictiveBack(context);
-  _patchIosIdentity(context);
 
   // Tests + coverage are informational; a failure here should not abort
   // generation of an otherwise-valid project.
@@ -323,9 +324,7 @@ void run(HookContext context) async {
       \n 🗄️  Storage: Hive CE with an encrypted box (key via SecureKvStore in flutter_secure_storage)
       \n 🌍 Localization: slang (var-driven language set)
       \n 🚫 Built-in no-internet + locale-picker widgets$responsiveNote, and talker logging
-      \n\n 💡 Android note: flutter_secure_storage requires minSdk 23.
-      \n 💡 To enable Riverpod lints later, re-add custom_lint + riverpod_lint once the
-      \n    analyzer ecosystem realigns, then uncomment the plugin in analysis_options.yaml.
+      \n\n 💡 Android note: flutter_secure_storage requires minSdk 24.
       \n\n Made with ❤️🔥 by Shreeman Arjun — https://shreeman.dev\n\n''',
   );
 

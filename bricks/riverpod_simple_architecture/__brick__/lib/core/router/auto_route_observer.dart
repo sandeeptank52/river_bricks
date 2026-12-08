@@ -2,7 +2,7 @@
 
 import 'package:auto_route/auto_route.dart';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{project_name.snakeCase()}}/bootstrap.dart';
 
 /// This class observers all events happening in routing/navigation

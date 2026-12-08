@@ -95,7 +95,7 @@ Future<ProviderContainer> createAppContainer({
     overrides: [
       appEnvPod.overrideWithValue(env),
       appBoxProvider.overrideWithValue(appBox),
-      translationsPod.overrideWith((ref) => translations),
+      translationsPod.overrideWithBuild((ref, notifier) => translations),
       analyticsClientPod.overrideWithValue(analyticsClient),
       // Decision (G01 Appx A #5): the connectivity banner is LIVE by default —
       // ConnectionMonitor reflects real connectivity. Tests override this to

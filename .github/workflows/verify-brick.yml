@@ -1,0 +1,37 @@
+name: Verify Flutter starter
+on:
+  pull_request:
+    paths:
+      - bricks/riverpod_simple_architecture/**
+      - .github/workflows/verify-brick.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        responsive: ['false', 'true']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.2
+          channel: stable
+          cache: true
+      - run: dart pub global activate mason_cli 0.1.4
+      - name: Generate, analyze and test an app
+        env:
+          RESPONSIVE: ${{ matrix.responsive }}
+        run: |
+          export PATH="$HOME/.pub-cache/bin:$PATH"
+          tool_dir="$PWD/bricks/riverpod_simple_architecture/tool"
+          if [[ "$RESPONSIVE" == true ]]; then
+            bash "$tool_dir/verify_brick.sh" starter_check true --config "$tool_dir/fixtures/multilingual.json"
+          else
+            bash "$tool_dir/verify_brick.sh" starter_check false
+          fi

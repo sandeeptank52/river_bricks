@@ -6,7 +6,7 @@
 class AppConfig {
   const AppConfig._();
 
-  static const String appTitle = '{{app_title}}';
-  static const String description = '{{app_description}}';
-  static const String author = '{{author}}';
+  static const String appTitle = {{{app_title_dart}}};
+  static const String description = {{{app_description_dart}}};
+  static const String author = {{{author_dart}}};
 }

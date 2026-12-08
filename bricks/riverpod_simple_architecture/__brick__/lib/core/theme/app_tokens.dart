@@ -1,6 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Non-color design tokens (spacing, radii, strokes, motion). Brand colors
 /// live in [AppColorTheme] / `brand_palette.dart`, not here.

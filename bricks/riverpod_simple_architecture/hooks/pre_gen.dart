@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:path/path.dart' as path;
 import 'package:mason/mason.dart';
@@ -95,6 +96,17 @@ void run(HookContext context) {
     context.vars['app_title'] = title;
   } else {
     context.vars['app_title'] = providedTitle;
+  }
+
+  // YAML accepts JSON string literals. Dart also requires escaping interpolation.
+  for (final key in [
+    'app_title', 'app_description', 'author', 'support_email',
+    'privacy_url', 'terms_url', 'refund_url', 'api_base_url_development',
+    'api_base_url_staging', 'api_base_url_production',
+  ]) {
+    final literal = jsonEncode(context.vars[key] ?? '');
+    context.vars['${key}_dart'] = literal.replaceAll(r'$', r'\$');
+    if (key == 'app_description') context.vars['app_description_yaml'] = literal;
   }
 
   // Normalize the seed color: strip a leading '#' and whitespace.
